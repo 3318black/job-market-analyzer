@@ -115,6 +115,8 @@ def login():
     return jsonify({
         "data": {
             "access_token": access_token,
-            "refresh_token": refresh_token
+            "refresh_token": refresh_token,
+            # Le front lit l'email et le rôle ici pour ouvrir la session.
+            "user": user.to_dict()
         }
     }), 200

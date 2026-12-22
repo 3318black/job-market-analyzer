@@ -98,6 +98,9 @@ def test_login_success(client):
     assert "data" in data
     assert "access_token" in data["data"]
     assert "refresh_token" in data["data"]
+    assert data["data"]["user"]["email"] == "test@example.com"
+    assert data["data"]["user"]["role"] == "user"
+    assert "password_hash" not in data["data"]["user"]
 
 
 def test_login_invalid_credentials(client):
