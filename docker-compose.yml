@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend/instance:/app/instance
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=prod-secret-key-change-me
+      - JWT_SECRET_KEY=prod-jwt-secret-change-me
+      - DATABASE_URL=sqlite:///app/instance/local.db
+    restart: always
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+      args:
+        - NEXT_PUBLIC_API_URL=http://localhost:5000/api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    restart: always
